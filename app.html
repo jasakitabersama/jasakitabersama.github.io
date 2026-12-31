@@ -55,3 +55,51 @@ nav .on{background:#8A6D1F;color:#F6D98B;font-weight:bold}
 <h1>Solusi Terpercaya<br><span>Untuk Semua Kebutuhan Anda</span></h1>
 <p>Dari bengkel hingga acara spesial,<br>semua ada di sini.</p>
 <button onclick="show(2)">Jelajahi Sekarang →</button
+<div class="dots">━ • • •</div>
+<div class="head"><h2>Kategori Layanan</h2><a onclick="show(2)">Lihat Semua ›</a></div>
+<div class="grid3" id="unggul"></div>
+<div class="head"><h2>Jasa Populer di Dekat Anda</h2><a onclick="show(2)">Lihat Semua ›</a></div>
+<div class="pop">
+<div class="card" onclick="pilih('Bengkel Motor')"><img src="images/bengkel-motor.jpg"><p>⭐ 4.8<br><b>Bengkel Motor Berkah Jaya</b><br>Servis & Perbaikan Motor<br>Jakarta Timur • 1,2 km<br><span class="price">Mulai Rp50rb</span><span class="plus">+</span></p></div>
+<div class="card" onclick="pilih('Pangkas Rambut')"><img src="images/pangkas-rambut.jpg"><p>⭐ 4.9<br><b>Pangkas Rambut Berkah</b><br>Potong Rambut Pria<br>Jakarta Selatan • 850 m<br><span class="price">Mulai Rp25rb</span><span class="plus">+</span></p></div>
+</div>
+<div class="box"><h2>Visi</h2><p>UMKM Naik Kelas, Pasar Jasa Tenaga Kerja Manusia Seutuhnya.</p>
+<h2>Misi</h2><p>Menghubungkan masyarakat dengan mitra jasa terpercaya sesuai KBLI, memberi pelatihan skill, dan membuka peluang kerja yang layak.</p></div>
+</section>
+<section id="p2" class="page"><h1>Kategori Jasa</h1><p>Sesuai KBLI, jual jasa bukan barang.</p><div id="list"></div></section>
+<section id="p3" class="page"><h1>Pesanan</h1><div class="box">
+<label>Kategori</label><input id="kat" placeholder="Pilih kategori dulu">
+<label>Nama</label><input><label>No WhatsApp</label><input>
+<label>Alamat di DKI Jakarta</label><textarea></textarea>
+<label>Kebutuhan</label><textarea></textarea>
+<button class="btn" onclick="document.getElementById('hasil').innerText='Pesanan diterima, kami hubungi lewat WhatsApp.'">Buat Pesanan</button><p id="hasil"></p></div></section>
+<section id="p4" class="page"><h1>Chat</h1><div id="chat"><div class="box">Halo, ada yang bisa kami bantu?</div></div>
+<input id="msg" placeholder="Tulis pesan"><button class="btn" onclick="kirim()">Kirim</button></section>
+<section id="p5" class="page"><h1>Profil</h1><div class="box">
+<label>Nama</label><input><label>No WhatsApp</label><input>
+<label>Daftar sebagai</label><select><option>Pelanggan</option><option>Mitra Jasa</option></select>
+<label>Kategori Keahlian Mitra</label><input placeholder="Contoh: Servis AC">
+<button class="btn" onclick="alert('Profil tersimpan')">Simpan Profil</button></div>
+<div class="box"><b>85610 Pelatihan Skill Mitra</b><p>Program pelatihan, bukan kategori order.</p></div></section>
+<nav><div id="n1" class="on" onclick="show(1)">🏠<br>Beranda</div>
+<div id="n3" onclick="show(3)">🧾<br>Pesanan</div>
+<div id="n4" onclick="show(4)">💬<br>Chat</div>
+<div id="n5" onclick="show(5)">👤<br>Profil</div></nav>
+<script>
+function show(n){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.querySelectorAll('nav div').forEach(e=>e.classList.remove('on'));document.getElementById('p'+n).classList.add('active');let m=document.getElementById('n'+n);if(m)m.classList.add('on');scrollTo(0,0)}
+function pilih(n){document.getElementById('kat').value=n;show(3)}
+function kirim(){let m=document.getElementById('msg');if(m.value){document.getElementById('chat').innerHTML+='<div class="box">'+m.value+'</div>';m.value=''}}
+function foto(n){return "images/"+n.toLowerCase().replaceAll(' ','-').replaceAll('&','dan')+".jpg"}
+const unggul=["Bengkel Motor","Pangkas Rambut","Rias Pengantin","Biduan Dangdut","Sewa Tenda & Kursi","Tukang Bangunan"];
+document.getElementById('unggul').innerHTML=unggul.map(n=>`<div class="card" onclick="pilih('${n}')"><img src="${foto(n)}"><p>${n}</p></div>`).join("");
+const data={
+"96400 Jasa Perorangan":["Pangkas Rambut","Salon Kecantikan","Rias Pengantin","Pijat & Refleksi","Laundry","Kebersihan Rumah"],
+"95400 Reparasi & Perawatan":["Bengkel Motor","Bengkel Mobil","Tambal Ban","Servis AC","Servis Elektronik","Servis HP & Laptop"],
+"56400 Makanan & Minuman":["Kuliner & Warung Makan","Catering Hajatan","Kue & Snack Pesanan","Kedai Minuman"],
+"43400 Konstruksi Khusus":["Tukang Bangunan","Tukang Listrik","Tukang Ledeng","Tukang Cat","Tukang Las","Renovasi Rumah"],
+"82400 Hiburan Acara":["Biduan Dangdut","Organ Tunggal","MC Acara","Sound System Hajatan"],
+"77520 Sewa Barang":["Sewa Tenda & Kursi","Sewa Pelaminan & Dekorasi","Sewa Peralatan Hajatan"]};
+let h="";
+for(let k in data){h+=`<div class="head"><h2>${k}</h2></div><div class="grid">`+data[k].map(n=>`<div class="card" onclick="pilih('${n}')"><img src="${foto(n)}"><p>${n}</p></div>`).join("")+"</div>"}
+document.getElementById('list').innerHTML=h;
+</script></body></html>
