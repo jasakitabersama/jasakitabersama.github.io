@@ -1,71 +1,47 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jasa Kita Bersama</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#fff;color:#0a1f44;overflow-x:hidden;padding-bottom:76px}
-header{background:#0a1f44;color:#fff;padding:14px;display:flex;gap:12px;align-items:center}
-header img,.logo{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #d4af37;background:#fff}
-h1{font-size:20px;margin:0}header p{margin:2px 0;color:#d4af37;font-size:13px}
-main{padding:14px;max-width:520px;margin:auto}.hide{display:none}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #d4af37;border-radius:12px;font-size:16px}
-.banner{background:#d4af37;color:#0a1f44;padding:16px;border-radius:16px;font-weight:bold;text-align:center;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{background:#fff;border:1px solid #d4af37;border-radius:14px;box-shadow:0 2px 8px #0002;overflow:hidden;cursor:pointer}
-.card img,.ph{width:100%;height:82px;object-fit:cover;display:block;background:#0a1f44;color:#d4af37;text-align:center;line-height:82px;font-weight:bold}
-.card b{display:block;padding:8px 5px;font-size:12px;text-align:center}
-.item{padding:15px;margin:9px 0;border:1px solid #d4af37;border-radius:14px;box-shadow:0 2px 8px #0001;font-weight:bold;cursor:pointer}
-button{width:100%;padding:15px;border:0;border-radius:14px;background:#d4af37;color:#0a1f44;font-weight:bold;font-size:16px;margin:7px 0;cursor:pointer}
-.wa{background:#25d366;color:#fff}.back{width:auto;padding:9px 14px}
-.row{display:flex;gap:9px}.row button{flex:1}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0a1f44;display:flex;z-index:9}
-nav button{background:none;color:#fff;border-radius:0;margin:0;padding:13px 2px;font-size:13px}
-.prov{display:flex;gap:11px;align-items:center;padding:12px;margin:10px 0;border:1px solid #d4af37;border-radius:14px}
-.prov img{width:62px;height:62px;border-radius:50%;object-fit:cover}
-small{background:#0a1f44;color:#d4af37;padding:3px 7px;border-radius:20px}
-.hero{width:100%;height:210px;object-fit:cover;border-radius:16px}
-</style></head><body>
-<section id="p1">
-<header><img src="logo.jpg" alt="Logo"><div><h1>Jasa Kita Bersama</h1><p>Semua Jasa, Satu Aplikasi</p></div></header>
-<main>
-<input id="cari" placeholder="Cari jasa apa hari ini?" oninput="cariJasa(this.value)">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jasa Kita Bersama</title>
+<style>body{margin:0;font-family:Arial;color:#0a1f44;padding-bottom:70px}header{background:#0a1f44;color:#fff;padding:14px;display:flex;gap:12px;align-items:center}header img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #d4af37}h1{font-size:20px;margin:0}header p{color:#d4af37;margin:2px}main{padding:14px;max-width:520px;margin:auto}.hide{display:none}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #d4af37;border-radius:12px;box-sizing:border-box}.banner{background:#d4af37;padding:16px;border-radius:16px;text-align:center;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card{border:1px solid #d4af37;border-radius:14px;overflow:hidden;text-align:center;font-size:12px;font-weight:bold;cursor:pointer}.card img{width:100%;height:82px;object-fit:cover;display:block}.card span{display:block;padding:8px 4px}.item{padding:15px;margin:9px 0;border:1px solid #d4af37;border-radius:14px;font-weight:bold;cursor:pointer}button{width:100%;padding:15px;border:0;border-radius:14px;background:#d4af37;color:#0a1f44;font-weight:bold;margin:7px 0}.wa{background:#25d366;color:#fff}nav{position:fixed;bottom:0;left:0;right:0;background:#0a1f44;display:flex}nav button{background:none;color:#fff;margin:0}.prov{display:flex;gap:11px;align-items:center;padding:12px;margin:10px 0;border:1px solid #d4af37;border-radius:14px}.prov img{width:62px;height:62px;border-radius:50%}.hero{width:100%;height:210px;object-fit:cover;border-radius:16px}</style></head><body>
+<section id="p1"><header><img src="logo.jpg"><div><h1>Jasa Kita Bersama</h1><p>Semua Jasa, Satu Aplikasi</p></div></header><main>
+<input placeholder="Cari jasa apa hari ini?" oninput="cari(this.value)">
 <div class="banner">UMKM Naik Kelas<br>Pasar Jasa Tenaga Kerja Manusia Seutuhnya</div>
-<p><b>Wilayah awal DKI Jakarta</b></p><h2>15 Kategori Jasa</h2>
-<div class="grid" id="grid"></div>
-</main></section>
-<section id="p2" class="hide"><main><button class="back" onclick="show(1)">← Kembali</button><h2 id="judulKat"></h2><div id="subs"></div></main></section>
-<section id="p3" class="hide"><main><button class="back" onclick="show(2)">← Kembali</button>
-<h2 id="namaJasa"></h2><img class="hero" id="fotoJasa" onerror="this.style.display='none'">
-<div id="penyedia"></div>
-<div class="row"><button onclick="bukaChat()">Chat Penyedia Jasa</button>
-<button class="wa" onclick="document.getElementById('formPesan').classList.toggle('hide')">Pesan via WhatsApp</button></div>
-<form id="formPesan" class="hide" onsubmit="kirimPesan(event)">
-<input id="pn" placeholder="Nama" required><input id="pw" placeholder="Nomor WhatsApp" required>
-<select id="pl" required><option value="">Lokasi di DKI Jakarta</option><option>Jakarta Pusat</option><option>Jakarta Utara</option><option>Jakarta Barat</option><option>Jakarta Selatan</option><option>Jakarta Timur</option><option>Kepulauan Seribu</option></select>
-<input id="pt" type="date" required><input id="pj" type="time" required>
-<textarea id="pa" placeholder="Alamat" required></textarea>
-<textarea id="pc" placeholder="Catatan kebutuhan"></textarea>
-<button class="wa">Kirim Pesanan</button></form>
-</main></section>
-<section id="p4" class="hide"><main><button class="back" onclick="show(1)">← Kembali</button><h2>Pesanan</h2><p>Belum ada pesanan</p><button onclick="show(1)">Kembali ke Beranda</button></main></section>
-<section id="p5" class="hide"><main><button class="back" onclick="show(1)">← Kembali</button><h2>Chat</h2>
-<div class="item">Contoh percakapan: Admin Jasa Kita Bersama</div>
-<button onclick="bukaChat()">Mulai Chat Baru</button>
-<form id="formChat" class="hide" onsubmit="kirimChat(event)">
-<p><b id="chatJasa"></b></p><input id="cn" placeholder="Nama" required>
-<input id="cl" placeholder="Lokasi" required>
-<textarea id="ck" placeholder="Tulis kebutuhan Anda" required></textarea>
-<button class="wa">Kirim Chat</button></form>
-</main></section>
-<section id="p6" class="hide"><main><button class="back" onclick="show(1)">← Kembali</button>
-<div style="text-align:center"><img class="logo" src="logo.jpg"><h2>Jasa Kita Bersama</h2>
-<p>Pasar Jasa Tenaga Kerja Manusia Seutuhnya</p>
-<button class="wa" onclick="wa('Halo Admin, saya mau Gabung Jadi Penyedia Jasa')">Gabung Jadi Penyedia Jasa</button>
-<p>Versi 1.0</p></div></main></section>
-<nav><button onclick="show(1)">Beranda</button><button onclick="show(4)">Pesanan</button>
-<button onclick="show(5)">Chat</button><button onclick="show(6)">Profil</button></nav>
+<p><b>Wilayah awal DKI Jakarta</b></p><h2>15 Kategori Jasa</h2><div class="grid" id="grid"></div></main></section>
+<section id="p2" class="hide"><main><button onclick="show(1)">← Kembali</button><h2 id="jk"></h2><div id="subs"></div></main></section>
+<section id="p3" class="hide"><main><button onclick="show(2)">← Kembali</button><h2 id="nj"></h2><img class="hero" id="fj"><div id="prov"></div>
+<button onclick="show(5)">Chat Penyedia Jasa</button><button class="wa" onclick="tog('fp')">Pesan via WhatsApp</button>
+<form id="fp" class="hide" onsubmit="pesan(event)"><input id="a" placeholder="Nama" required><input id="b" placeholder="Nomor WhatsApp" required>
+<select id="c" required><option value="">Lokasi DKI Jakarta</option><option>Jakarta Pusat</option><option>Jakarta Utara</option><option>Jakarta Barat</option><option>Jakarta Selatan</option><option>Jakarta Timur</option><option>Kepulauan Seribu</option></select>
+<input id="d" type="date" required><input id="e" type="time" required><textarea id="f" placeholder="Alamat" required></textarea><textarea id="g" placeholder="Catatan"></textarea><button class="wa">Kirim Pesanan</button></form></main></section>
+<section id="p4" class="hide"><main><h2>Pesanan</h2><p>Belum ada pesanan</p><button onclick="show(1)">Kembali ke Beranda</button></main></section>
+<section id="p5" class="hide"><main><h2>Chat</h2><div class="item">Admin Jasa Kita Bersama</div>
+<form onsubmit="chat(event)"><input id="h" placeholder="Nama" required><input id="i" placeholder="Lokasi" required><textarea id="j" placeholder="Tulis kebutuhan Anda" required></textarea><button class="wa">Kirim Chat</button></form></main></section>
+<section id="p6" class="hide"><main style="text-align:center"><img src="logo.jpg" style="width:90px;height:90px;border-radius:50%"><h2>Jasa Kita Bersama</h2><p>Pasar Jasa Tenaga Kerja Manusia Seutuhnya</p><button class="wa" onclick="wa('Halo Admin, saya mau Gabung Jadi Penyedia Jasa')">Gabung Jadi Penyedia Jasa</button><p>Versi 1.0</p></main></section>
+<nav><button onclick="show(1)">Beranda</button><button onclick="show(4)">Pesanan</button><button onclick="show(5)">Chat</button><button onclick="show(6)">Profil</button></nav>
 <script>
-const WA="6281211551102";let jasaAktif="";
-const D=[
-["Jasa Rumah Tangga","housekeeper","Asisten rumah tangga,Babysitter,Perawat lansia,Sopir pribadi,Tukang masak rumahan,Laundry kiloan,Setrika,Cuci sofa,Cuci kasur,Bersih-bersih rumah,Pindahan rumah,Penitipan anak"],
-["Jasa Kebersihan","cleaning,worker","Cleaning service,Cuci AC,Cuci mobil,Cuci motor,Cuci karpet,Fogging,Pest control,Sedot WC,Bersih tandon air,Bersih kaca gedung,Cuci sepatu,Cuci
+var jasa="",kat=-1;
+var D=[
+"Jasa Rumah Tangga|housekeeper|Asisten rumah tangga,Babysitter,Perawat lansia,Sopir pribadi,Tukang masak,Laundry,Setrika,Cuci sofa,Cuci kasur,Bersih rumah,Pindahan,Penitipan anak",
+"Jasa Kebersihan|cleaning|Cleaning service,Cuci AC,Cuci mobil,Cuci motor,Cuci karpet,Fogging,Pest control,Sedot WC,Bersih tandon,Bersih kaca,Cuci sepatu,Cuci tas",
+"Jasa Perbaikan Teknik|technician|Servis AC,Servis kulkas,Servis mesin cuci,Servis TV,Servis pompa,Servis water heater,Servis kompor,Servis dispenser,Servis kipas,Servis genset,Servis laptop,Servis HP",
+"Jasa Konstruksi|construction|Tukang bangunan,Tukang cat,Tukang listrik,Tukang ledeng,Tukang las,Tukang kayu,Tukang aluminium,Tukang keramik,Tukang atap,Tukang plafon,Tukang taman,Desainer interior",
+"Jasa Otomotif|mechanic|Montir mobil,Montir motor,Tambal ban,Ganti oli,Servis rem,Tune up,Cuci steam,Poles mobil,Kaca film,Audio mobil,Derek,Antar bengkel",
+"Jasa Kecantikan|salon|Potong rambut,Salon wanita,Barbershop,Makeup,Facial,Manicure,Pijat refleksi,Spa,Perawatan kulit,Henna,Eyelash,Sulam alis",
+"Jasa Kesehatan|nurse|Perawat home care,Fisioterapi,Pijat terapi,Bekam,Akupunktur,Bidan,Dokter home visit,Pendamping pasien,Antar pasien,Cek kesehatan,Perawatan luka,Terapi wicara",
+"Jasa Pendidikan|teacher|Les matematika,Les Inggris,Les Arab,Mengaji,Tahfidz,Les musik,Les komputer,Les mengemudi,Bimbingan skripsi,Les renang,Les bela diri,Guru privat",
+"Jasa Kuliner|chef|Katering harian,Katering acara,Nasi box,Tumpeng,Kue ulang tahun,Snack box,Kopi keliling,Chef rumahan,Masak acara,Frozen food,Minuman,Hampers",
+"Jasa Teknologi Digital|programmer|Website,Landing page,Aplikasi,Otomasi WhatsApp,Desain logo,Desain banner,Admin medsos,Foto produk,Video promosi,Editing video,CCTV,WiFi",
+"Jasa Acara Hiburan|event|MC,Fotografer,Videografer,Dekorasi,Sound system,Sewa tenda,Sewa kursi,Organ tunggal,Badut,Makeup pengantin,Wedding organizer,Photobooth",
+"Jasa Pengantaran|courier|Kurir,Antar dokumen,Antar makanan,Ojek,Sewa mobil sopir,Sewa motor,Pindahan,Antar bandara,Antar sekolah,Sewa pickup,Sewa truk,Jasa titip",
+"Jasa Keamanan|security|Satpam,Penjaga malam,Bodyguard,Pengawalan,Patroli,Penjaga parkir,Keamanan toko,Keamanan gudang,Keamanan perumahan,Operator CCTV,Duplikat kunci,Alarm",
+"Jasa Pertanian Hewan|gardener|Tukang kebun,Perawatan tanaman,Potong rumput,Tebang pohon,Grooming,Penitipan hewan,Dokter hewan,Pelatih hewan,Breeding,Kolam ikan,Akuarium,Pakan hewan",
+"Jasa Profesional|office|Notaris,Pengacara,Akuntan,Konsultan pajak,Penerjemah,Penulis,Penjahit,Servis jam,Servis tas,Percetakan,Sablon,Pengurusan dokumen"];
+function show(n){for(var x=1;x<7;x++)document.getElementById("p"+x).className=x==n?"":"hide";scrollTo(0,0)}
+function tog(id){document.getElementById(id).classList.toggle("hide")}
+function wa(t){location.href="https://wa.me/6281211551102?text="+encodeURIComponent(t)}
+var h="";for(var n=0;n<D.length;n++){var k=D[n].split("|");h+='<div class="card" onclick="buka('+n+')"><img src="https://loremflickr.com/400/300/'+k[1]+'?lock='+(n+1)+'"><span>'+k[0]+"</span></div>"}
+document.getElementById("grid").innerHTML=h;
+function buka(n){kat=n;var k=D[n].split("|");document.getElementById("jk").innerHTML=k[0];var s=k[2].split(","),x="";for(var m=0;m<s.length;m++)x+='<div class="item" onclick="detail('+n+","+m+')">'+s[m]+"</div>";document.getElementById("subs").innerHTML=x;show(2)}
+function cari(q){q=q.toLowerCase();if(!q)return;var x="";for(var n=0;n<D.length;n++){var s=D[n].split("|")[2].split(",");for(var m=0;m<s.length;m++)if(s[m].toLowerCase().indexOf(q)>-1)x+='<div class="item" onclick="detail('+n+","+m+')">'+s[m]+"</div>"}document.getElementById("jk").innerHTML="Hasil Pencarian";document.getElementById("subs").innerHTML=x||"Tidak ditemukan";show(2)}
+function detail(n,m){kat=n;var k=D[n].split("|");jasa=k[2].split(",")[m];document.getElementById("nj").innerHTML=jasa;document.getElementById("fj").src="https://loremflickr.com/700/450/"+k[1]+"?lock="+(100+n);
+document.getElementById("prov").innerHTML='<div class="prov"><img src="https://randomuser.me/api/portraits/women/44.jpg"><div><b>Contoh Penyedia 1</b><br>Jakarta Pusat<br>★★★★★<br>Rp100.000<br>Contoh Tampilan</div></div><div class="prov"><img src="https://randomuser.me/api/portraits/men/32.jpg"><div><b>Contoh Penyedia 2</b><br>Jakarta Timur<br>★★★★☆<br>Rp125.000<br>Contoh Tampilan</div></div>';show(3)}
+function pesan(ev){ev.preventDefault();wa("Pesan jasa: "+jasa+"\nNama: "+a.value+"\nWA: "+b.value+"\nLokasi: "+c.value+"\nTanggal: "+d.value+" "+e.value+"\nAlamat: "+f.value+"\nCatatan: "+g.value)}
+function chat(ev){ev.preventDefault();wa("Chat jasa: "+jasa+"\nNama: "+h.value+"\nLokasi: "+i.value+"\nKebutuhan: "+j.value)}
+</script></body></html>
