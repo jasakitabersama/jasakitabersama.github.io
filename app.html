@@ -93,7 +93,7 @@ function show(n){document.querySelectorAll('.page').forEach(e=>e.classList.remov
 function pilih(n){document.getElementById('kat').value=n;show(3)}
 function kirim(){let m=document.getElementById('msg');if(m.value){document.getElementById('chat').innerHTML+='<div class="box">'+m.value+'</div>';m.value=''}}
 function foto(n){return "images/"+n.toLowerCase().replaceAll(' ','-').replaceAll('&','dan')+".jpg"}
-const unggul=["Bengkel Motor","Pangkas Rambut","Rias Pengantin","Biduan Dangdut","Sewa Tenda & Kursi","Tukang Bangunan"];function foto(n){const m={"Bengkel Motor":"IMG-20270101-WA0019.webp","Pangkas Rambut":"IMG-20270101-WA0020.webp","Rias Pengantin":"IMG-20270101-WA0021.webp"};return m[n]||"IMG-20261231-WA0375.webp"}
+const unggul=["Bengkel Motor","Pangkas Rambut","Rias Pengantin","Biduan Dangdut","Sewa Tenda & Kursi","Tukang Bangunan"];function foto(n){const m={"Bengkel Motor":"IMG-20270101-WA0019.webp","Pangkas Rambut":"IMG-20270101-WA0020.webp","Rias Pengantin":"IMG-20270101-WA0021.webp","Biduan Dangdut":"IMG-20270101-WA0083.webp","Sewa Tenda & Kursi":"IMG-20270101-WA0085.webp","Tukang Bangunan":"IMG-20270101-WA0084.webp"};return m[n]||"IMG-20261231-WA0375.webp"}
 document.getElementById('unggul').innerHTML=unggul.map(n=>`<div class="card" onclick="pilih('${n}')"><img src="${foto(n)}"><p>${n}</p></div>`).join("");
 const data={
 "96400 Jasa Perorangan":["Pangkas Rambut","Salon Kecantikan","Rias Pengantin","Pijat & Refleksi","Laundry","Kebersihan Rumah"],
