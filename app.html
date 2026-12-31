@@ -4,72 +4,54 @@
 <title>Jasa Kita Bersama</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#FFF6E5;color:#062A6B;padding-bottom:80px}
-header{background:linear-gradient(135deg,#062A6B,#0B4DB3);color:#FFF6E5;padding:16px;border-radius:0 0 28px 28px;border-bottom:4px solid #D4A017}
-.top{display:flex;align-items:center;gap:12px}
-.top img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #F2C94C}
-.top b{font-size:21px}.top span{color:#F2C94C}
-.search{width:100%;padding:13px;margin-top:14px;border:0;border-radius:14px}
+body{margin:0;background:#FFF6E5;color:#062A6B;padding-bottom:88px}
+header{background:radial-gradient(circle at 90% 0,#2E7DE0,#062A6B 55%);color:#FFF6E5;padding:18px 18px 42px;border-radius:0 0 70px 18px;border-bottom:4px solid #D4A017}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.brand b{font-family:Georgia,serif;letter-spacing:2px}
+.brand span{color:#F2C94C;font-family:Georgia,serif}
+.icon{border:1px solid #9FC2F2;border-radius:50%;padding:10px}
+.loc{display:flex;justify-content:space-between;align-items:end;margin-top:18px;font-size:13px}
+.pin{background:#F6D98B;color:#062A6B;border-radius:50%;padding:8px 11px}
+.search{display:flex;background:#FFFDF7;border-radius:18px;padding:5px;margin:-26px 16px 0;box-shadow:0 3px 10px #0002;position:relative}
+.search input{flex:1;border:0;padding:12px;background:transparent}
+.search button{background:#0B4DB3;color:#fff;border:0;border-radius:14px;padding:0 22px}
 .page{display:none;padding:18px}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#F2C94C,#D4A017);color:#062A6B;border-radius:24px;padding:20px}
-h2{margin:22px 0 10px;font-size:17px}
+.hero{background:linear-gradient(90deg,#062A6Bf2 35%,#062A6B55),url('IMG-20261231-WA0375.webp');background-size:cover;background-position:center right;color:#fff;border-radius:22px;padding:22px;min-height:220px;border-bottom:3px solid #D4A017}
+.hero small{color:#F2C94C;letter-spacing:2px}
+.hero h1{font-family:Georgia,serif;font-weight:normal;margin:10px 0;font-size:27px;line-height:1.15}
+.hero h1 span{color:#F2C94C}
+.hero button{background:linear-gradient(#F6D98B,#D4A017);color:#062A6B;border:0;border-radius:22px;padding:12px 18px;font-weight:bold}
+.dots{text-align:center;color:#F2C94C;letter-spacing:6px;margin-top:10px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.head h2{margin:0}.head a{color:#B8860B;font-size:13px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#FFFDF7;border:1px solid #E8D9B0;border-radius:18px;overflow:hidden}
-.card img{width:100%;height:105px;object-fit:cover;background:#0B4DB3}
-.card p{margin:0;padding:10px;font-size:13px;font-weight:bold}
-button{background:#062A6B;color:#F2C94C;border:0;border-radius:14px;padding:13px;width:100%;font-weight:bold;margin-top:12px}
-input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #D4A017;border-radius:12px;background:#FFFDF7}
+.card{background:#FFFDF7;border-radius:20px;overflow:hidden;box-shadow:0 3px 10px #0001;text-align:center}
+.card img{width:100%;height:96px;object-fit:cover;background:#0B4DB3;border-radius:20px}
+.card p{margin:0;padding:10px 4px;font-size:13px;font-weight:bold;line-height:1.3}
+.pop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pop .card{text-align:left}.pop p{padding:12px;font-weight:normal}
+.pop b{font-size:14px}.price{color:#B8860B;font-weight:bold;font-size:16px}
+.plus{float:right;background:#FBE8B0;border-radius:50%;padding:4px 9px}
 .box{background:#FFFDF7;border:1px solid #E8D9B0;border-radius:18px;padding:14px;margin:10px 0}
-nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#062A6B,#0B4DB3);display:flex;justify-content:space-around;padding:10px;color:#FFF6E5;font-size:11px;text-align:center}
-nav div{cursor:pointer}nav .on{color:#F2C94C;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #D4A017;border-radius:12px;background:#FFFDF7}
+.btn{background:#062A6B;color:#F2C94C;border:0;border-radius:14px;padding:13px;width:100%;font-weight:bold;margin-top:12px}
+nav{position:fixed;left:10px;right:10px;bottom:8px;background:linear-gradient(135deg,#062A6B,#0B4DB3);border-radius:26px;display:flex;justify-content:space-around;padding:10px;color:#FFF6E5;font-size:11px;text-align:center}
+nav div{cursor:pointer;padding:7px 16px;border-radius:18px}
+nav .on{background:#8A6D1F;color:#F6D98B;font-weight:bold}
 </style></head><body>
-<header><div class="top"><img src="logo.jpg"><div><b>Jasa <span>Kita Bersama</span></b><br>Semua Jasa, Satu Aplikasi</div></div>
-<input class="search" placeholder="🔎 Cari jasa apa hari ini?" onclick="show(2)"></header>
+<header>
+<div class="top"><div class="brand"><img src="logo.jpg"><div><b>JASA</b><br><span>KITA BERSAMA</span></div></div>
+<div><span class="icon">🔔</span> <span class="icon">🛒</span></div></div>
+<div class="loc"><div><span class="pin">◎</span> Lokasi<br><b>DKI Jakarta ⌄</b></div>
+<div style="text-align:right">Selamat datang,<br><b>Mau cari jasa apa hari ini?</b></div></div>
+</header>
+<div class="search"><input placeholder="🔎 Cari jasa..." onclick="show(2)"><button onclick="show(2)">☰</button></div>
 
 <section id="p1" class="page active">
-<div class="hero"><small>VISI KITA</small><h1>UMKM Naik Kelas</h1><p>Pasar Jasa Tenaga Kerja Manusia Seutuhnya</p></div>
-<p><b>Wilayah awal</b><br>📍 DKI Jakarta</p>
-<h2>Visi</h2><p>Menjadi pasar jasa tenaga kerja yang membuat UMKM dan pekerja jasa Indonesia naik kelas.</p>
-<h2>Misi</h2><p>Menghubungkan masyarakat dengan mitra jasa terpercaya sesuai KBLI, memberi pelatihan skill, dan membuka peluang kerja yang layak.</p>
-<button onclick="show(2)">Lihat Kategori Jasa</button></section>
-
-<section id="p2" class="page"><h1>Kategori Jasa</h1><p>Sesuai KBLI, jual jasa bukan barang.</p><div id="list"></div></section>
-
-<section id="p3" class="page"><h1>Pesanan</h1><div class="box">
-<label>Kategori</label><input id="kat" placeholder="Pilih kategori dulu">
-<label>Nama</label><input><label>No WhatsApp</label><input>
-<label>Alamat di DKI Jakarta</label><textarea></textarea>
-<label>Kebutuhan</label><textarea></textarea>
-<button onclick="document.getElementById('hasil').innerText='Pesanan diterima, kami hubungi lewat WhatsApp.'">Buat Pesanan</button><p id="hasil"></p></div></section>
-
-<section id="p4" class="page"><h1>Chat</h1><div id="chat"><div class="box">Halo, ada yang bisa kami bantu?</div></div>
-<input id="msg" placeholder="Tulis pesan"><button onclick="kirim()">Kirim</button></section>
-
-<section id="p5" class="page"><h1>Profil</h1><div class="box">
-<label>Nama</label><input><label>No WhatsApp</label><input>
-<label>Daftar sebagai</label><select><option>Pelanggan</option><option>Mitra Jasa</option></select>
-<label>Kategori Keahlian Mitra</label><input placeholder="Contoh: Servis AC">
-<button onclick="alert('Profil tersimpan')">Simpan Profil</button></div>
-<div class="box"><b>85610 Pelatihan Skill Mitra</b><p>Program pelatihan, bukan kategori order.</p></div></section>
-
-<nav><div id="n1" class="on" onclick="show(1)">🏠<br>Beranda</div>
-<div id="n2" onclick="show(2)">🧰<br>Kategori</div>
-<div id="n3" onclick="show(3)">🧾<br>Pesanan</div>
-<div id="n4" onclick="show(4)">💬<br>Chat</div>
-<div id="n5" onclick="show(5)">👤<br>Profil</div></nav>
-
-<script>
-function show(n){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.querySelectorAll('nav div').forEach(e=>e.classList.remove('on'));document.getElementById('p'+n).classList.add('active');document.getElementById('n'+n).classList.add('on');scrollTo(0,0)}
-function pilih(n){document.getElementById('kat').value=n;show(3)}
-function kirim(){let m=document.getElementById('msg');if(m.value){document.getElementById('chat').innerHTML+='<div class="box">'+m.value+'</div>';m.value=''}}
-const data={
-"96400 Jasa Perorangan":["Pangkas Rambut","Salon Kecantikan","Rias Pengantin","Pijat & Refleksi","Laundry","Kebersihan Rumah"],
-"95400 Reparasi & Perawatan":["Bengkel Motor","Bengkel Mobil","Tambal Ban","Servis AC","Servis Elektronik","Servis HP & Laptop"],
-"56400 Makanan & Minuman":["Kuliner & Warung Makan","Catering Hajatan","Kue & Snack Pesanan","Kedai Minuman"],
-"43400 Konstruksi Khusus":["Tukang Bangunan","Tukang Listrik","Tukang Ledeng","Tukang Cat","Tukang Las","Renovasi Rumah"],
-"82400 Hiburan Acara":["Biduan Dangdut","Organ Tunggal","MC Acara","Sound System Hajatan"],
-"77520 Sewa Barang":["Sewa Tenda & Kursi","Sewa Pelaminan & Dekorasi","Sewa Peralatan Hajatan"]};
-let h="";
-for(let k in data){h+=`<h2>${k}</h2><div class="grid">`+data[k].map(n=>`<div class="card" onclick="pilih('${n}')"><img src="images/${n.toLowerCase().replaceAll(' ','-').replaceAll('&','dan')}.jpg"><p>${n}</p></div>`).join("")+"</div>"}
-document.getElementById('list').innerHTML=h;
-</script></body></html>
+<div class="hero"><small>LAYANAN TERPERCAYA</small>
+<h1>Solusi Terpercaya<br><span>Untuk Semua Kebutuhan Anda</span></h1>
+<p>Dari bengkel hingga acara spesial,<br>semua ada di sini.</p>
+<button onclick="show(2)">Jelajahi Sekarang →</button
