@@ -5,10 +5,13 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#FFF6E5;color:#062A6B;padding-bottom:80px}
-header{background:linear-gradient(135deg,#062A6B,#0B4DB3);color:#FFF6E5;padding:18px;border-radius:0 0 28px 28px;border-bottom:4px solid #D4A017}
-header b{font-size:22px}header span{color:#F2C94C}
+header{background:linear-gradient(135deg,#062A6B,#0B4DB3);color:#FFF6E5;padding:16px;border-radius:0 0 28px 28px;border-bottom:4px solid #D4A017}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #F2C94C}
+.top b{font-size:21px}.top span{color:#F2C94C}
+.search{width:100%;padding:13px;margin-top:14px;border:0;border-radius:14px}
 .page{display:none;padding:18px}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#FFF6E5,#F2C94C);border:2px solid #D4A017;border-radius:24px;padding:20px}
+.hero{background:linear-gradient(135deg,#F2C94C,#D4A017);color:#062A6B;border-radius:24px;padding:20px}
 h2{margin:22px 0 10px;font-size:17px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#FFFDF7;border:1px solid #E8D9B0;border-radius:18px;overflow:hidden}
@@ -20,22 +23,24 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #D4A
 nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#062A6B,#0B4DB3);display:flex;justify-content:space-around;padding:10px;color:#FFF6E5;font-size:11px;text-align:center}
 nav div{cursor:pointer}nav .on{color:#F2C94C;font-weight:bold}
 </style></head><body>
-<header><b>Jasa <span>Kita Bersama</span></b><br>Semua Jasa, Satu Aplikasi<br><small>📍 DKI Jakarta</small></header>
+<header><div class="top"><img src="logo.jpg"><div><b>Jasa <span>Kita Bersama</span></b><br>Semua Jasa, Satu Aplikasi</div></div>
+<input class="search" placeholder="🔎 Cari jasa apa hari ini?" onclick="show(2)"></header>
 
 <section id="p1" class="page active">
-<div class="hero"><h1>UMKM Naik Kelas</h1><p>Pasar Jasa Tenaga Kerja Manusia Seutuhnya</p></div>
+<div class="hero"><small>VISI KITA</small><h1>UMKM Naik Kelas</h1><p>Pasar Jasa Tenaga Kerja Manusia Seutuhnya</p></div>
+<p><b>Wilayah awal</b><br>📍 DKI Jakarta</p>
 <h2>Visi</h2><p>Menjadi pasar jasa tenaga kerja yang membuat UMKM dan pekerja jasa Indonesia naik kelas.</p>
 <h2>Misi</h2><p>Menghubungkan masyarakat dengan mitra jasa terpercaya sesuai KBLI, memberi pelatihan skill, dan membuka peluang kerja yang layak.</p>
 <button onclick="show(2)">Lihat Kategori Jasa</button></section>
 
-<section id="p2" class="page"><h1>Kategori Jasa</h1><div id="list"></div></section>
+<section id="p2" class="page"><h1>Kategori Jasa</h1><p>Sesuai KBLI, jual jasa bukan barang.</p><div id="list"></div></section>
 
-<section id="p3" class="page"><h1>Pesanan</h1>
-<div class="box"><label>Kategori</label><input id="kat" placeholder="Pilih kategori dulu">
-<label>Nama</label><input id="nama"><label>No WhatsApp</label><input id="wa">
-<label>Alamat di DKI Jakarta</label><textarea id="alamat"></textarea>
-<label>Kebutuhan</label><textarea id="butuh"></textarea>
-<button onclick="order()">Buat Pesanan</button><p id="hasil"></p></div></section>
+<section id="p3" class="page"><h1>Pesanan</h1><div class="box">
+<label>Kategori</label><input id="kat" placeholder="Pilih kategori dulu">
+<label>Nama</label><input><label>No WhatsApp</label><input>
+<label>Alamat di DKI Jakarta</label><textarea></textarea>
+<label>Kebutuhan</label><textarea></textarea>
+<button onclick="document.getElementById('hasil').innerText='Pesanan diterima, kami hubungi lewat WhatsApp.'">Buat Pesanan</button><p id="hasil"></p></div></section>
 
 <section id="p4" class="page"><h1>Chat</h1><div id="chat"><div class="box">Halo, ada yang bisa kami bantu?</div></div>
 <input id="msg" placeholder="Tulis pesan"><button onclick="kirim()">Kirim</button></section>
@@ -47,8 +52,7 @@ nav div{cursor:pointer}nav .on{color:#F2C94C;font-weight:bold}
 <button onclick="alert('Profil tersimpan')">Simpan Profil</button></div>
 <div class="box"><b>85610 Pelatihan Skill Mitra</b><p>Program pelatihan, bukan kategori order.</p></div></section>
 
-<nav>
-<div id="n1" class="on" onclick="show(1)">🏠<br>Beranda</div>
+<nav><div id="n1" class="on" onclick="show(1)">🏠<br>Beranda</div>
 <div id="n2" onclick="show(2)">🧰<br>Kategori</div>
 <div id="n3" onclick="show(3)">🧾<br>Pesanan</div>
 <div id="n4" onclick="show(4)">💬<br>Chat</div>
@@ -57,7 +61,6 @@ nav div{cursor:pointer}nav .on{color:#F2C94C;font-weight:bold}
 <script>
 function show(n){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.querySelectorAll('nav div').forEach(e=>e.classList.remove('on'));document.getElementById('p'+n).classList.add('active');document.getElementById('n'+n).classList.add('on');scrollTo(0,0)}
 function pilih(n){document.getElementById('kat').value=n;show(3)}
-function order(){document.getElementById('hasil').innerText='Pesanan '+document.getElementById('kat').value+' diterima, kami hubungi lewat WhatsApp.'}
 function kirim(){let m=document.getElementById('msg');if(m.value){document.getElementById('chat').innerHTML+='<div class="box">'+m.value+'</div>';m.value=''}}
 const data={
 "96400 Jasa Perorangan":["Pangkas Rambut","Salon Kecantikan","Rias Pengantin","Pijat & Refleksi","Laundry","Kebersihan Rumah"],
