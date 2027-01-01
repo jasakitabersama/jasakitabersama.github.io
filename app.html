@@ -44,7 +44,20 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #D4A
 nav{position:fixed;left:10px;right:10px;bottom:8px;background:linear-gradient(135deg,#062A6B,#0B4DB3);border-radius:26px;display:flex;justify-content:space-around;padding:10px;color:#FFF6E5;font-size:11px;text-align:center}
 nav div{cursor:pointer;padding:7px 16px;border-radius:18px}
 nav .on{background:#8A6D1F;color:#F6D98B;font-weight:bold}
-</style>
+</style></head><body>
+<header>
+<img src="logo.png" class="logo">
+<div><b>JasaKita</b><span>Bersama</span><small>Mitra Jasa Terpercaya</small></div>
+<button class="bell" onclick="show(5)">🔔<i>3</i></button>
+</header>
+<div class="search"><input placeholder="🔍 Cari jasa..." onclick="show(2)"><button onclick="show(2)">☰</button></div>
+<section id="p1" class="page active">
+<div class="hero"><small>LAYANAN TERPERCAYA</small>
+<h1>Solusi Terpercaya<br><span>Untuk Semua Kebutuhan Anda</span></h1>
+<p>Dari bengkel hingga acara spesial,<br>semua ada di sini.</p>
+<button onclick="show(2)">Jelajahi Sekarang →</button>
+<div class="dots">— • • •</div>
+</div>
 <!-- Konten YouTube JasaKita -->
 <section style="padding:16px;">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
