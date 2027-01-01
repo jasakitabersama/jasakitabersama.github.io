@@ -44,29 +44,39 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #D4A
 nav{position:fixed;left:10px;right:10px;bottom:8px;background:linear-gradient(135deg,#062A6B,#0B4DB3);border-radius:26px;display:flex;justify-content:space-around;padding:10px;color:#FFF6E5;font-size:11px;text-align:center}
 nav div{cursor:pointer;padding:7px 16px;border-radius:18px}
 nav .on{background:#8A6D1F;color:#F6D98B;font-weight:bold}
-</style></head><body>
-<header>
-<div class="top"><div class="brand"><img src="logo.jpg"><div><b>JASA</b><br><span>KITA BERSAMA</span></div></div>
-<div><span class="icon">🔔</span> <span class="icon">🛒</span></div></div>
-<div class="loc"><div><span class="pin">◎</span> Lokasi<br><b>DKI Jakarta ⌄</b></div>
-<div style="text-align:right">Selamat datang,<br><b>Mau cari jasa apa hari ini?</b></div></div>
-</header>
-<div class="search"><input placeholder="🔎 Cari jasa..." onclick="show(2)"><button onclick="show(2)">☰</button></div>
-
-<section id="p1" class="page active">
-<div class="hero"><small>LAYANAN TERPERCAYA</small>
-<h1>Solusi Terpercaya<br><span>Untuk Semua Kebutuhan Anda</span></h1>
-<p>Dari bengkel hingga acara spesial,<br>semua ada di sini.</p>
-<button onclick="show(2)">Jelajahi Sekarang →</button
-<div class="dots">━ • • •</div>
-<div class="head"><h2>Kategori Layanan</h2><a onclick="show(2)">Lihat Semua ›</a></div>
-<div class="grid3" id="unggul"></div>
-<div class="head"><h2>Jasa Populer di Dekat Anda</h2><a onclick="show(2)">Lihat Semua ›</a></div>
-<div class="pop">
-<div class="card" onclick="pilih('Bengkel Motor')"><img src="images/bengkel-motor.jpg"><p>⭐ 4.8<br><b>Bengkel Motor Berkah Jaya</b><br>Servis & Perbaikan Motor<br>Jakarta Timur • 1,2 km<br><span class="price">Mulai Rp50rb</span><span class="plus">+</span></p></div>
-<div class="card" onclick="pilih('Pangkas Rambut')"><img src="images/pangkas-rambut.jpg"><p>⭐ 4.9<br><b>Pangkas Rambut Berkah</b><br>Potong Rambut Pria<br>Jakarta Selatan • 850 m<br><span class="price">Mulai Rp25rb</span><span class="plus">+</span></p></div>
 </div>
-<div class="box"><h2>Visi</h2><p>UMKM Naik Kelas, Pasar Jasa Tenaga Kerja Manusia Seutuhnya.</p>
+<!-- Konten YouTube JasaKita -->
+<section style="padding:16px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h2 style="font-size:18px;color:#0b1f4b;margin:0;">Konten YouTube JasaKita</h2>
+    <a href="https://www.youtube.com/@JasaKitaBersama" target="_blank" style="color:#c9a227;font-size:13px;font-weight:bold;text-decoration:none;">Lihat Semua</a>
+  </div>
+
+  <div style="display:flex;gap:12px;">
+    <a href="https://www.youtube.com/watch?v=VIDEO_ID_1" target="_blank" style="flex:1;text-decoration:none;color:#0b1f4b;">
+      <div style="position:relative;border-radius:14px;overflow:hidden;background:#0b1f4b;aspect-ratio:16/9;">
+        <img src="https://img.youtube.com/vi/VIDEO_ID_1/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span style="position:absolute;top:8px;left:8px;background:#c9a227;color:#fff;font-size:10px;font-weight:bold;padding:3px 8px;border-radius:20px;">BARU</span>
+        <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <span style="background:#ff0000;color:#fff;width:42px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;">▶</span>
+        </span>
+      </div>
+      <p style="font-size:13px;font-weight:bold;margin:8px 0 2px;">Cara Pesan Tukang di JasaKita</p>
+      <p style="font-size:11px;color:#888;margin:0;">▶ Tonton di YouTube</p>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=VIDEO_ID_2" target="_blank" style="flex:1;text-decoration:none;color:#0b1f4b;">
+      <div style="position:relative;border-radius:14px;overflow:hidden;background:#0b1f4b;aspect-ratio:16/9;">
+        <img src="https://img.youtube.com/vi/VIDEO_ID_2/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <span style="background:#ff0000;color:#fff;width:42px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;">▶</span>
+        </span>
+      </div>
+      <p style="font-size:13px;font-weight:bold;margin:8px 0 2px;">Cara Verifikasi Wajah Penjual Jasa</p>
+      <p style="font-size:11px;color:#888;margin:0;">▶ Tonton di YouTube</p>
+    </a>
+  </div>
+</section><div class="box"><h2>Visi</h2><p>UMKM Naik Kelas, Pasar Jasa Tenaga Kerja Manusia Seutuhnya.</p>
 <h2>Misi</h2><p>Menghubungkan masyarakat dengan mitra jasa terpercaya sesuai KBLI, memberi pelatihan skill, dan membuka peluang kerja yang layak.</p></div>
 </section>
 <section id="p2" class="page"><h1>Kategori Jasa</h1><p>Sesuai KBLI, jual jasa bukan barang.</p><div id="list"></div></section>
